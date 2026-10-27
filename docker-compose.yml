@@ -66,24 +66,22 @@ services:
     build: ../keycloak/
     networks:
       - docker-net
-    command: start --features="persistent-user-sessions"
+    command: start --optimized
     environment:
       KC_DB: mysql
       KC_DB_URL: jdbc:mysql://${KC_SERVICE_DB_NAME}:3306/${KC_DB_NAME}
       KC_DB_USERNAME: ${KC_DB_USER}
       KC_DB_PASSWORD: ${KC_DB_PASS}
-      KEYCLOAK_ADMIN: ${KC_ADMIN_USER}
-      KEYCLOAK_ADMIN_PASSWORD: ${KC_ADMIN_PASS}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USER}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASS}
       KC_IDP_MAPPING: ${KC_IDP_MAPPING}
+      ADMIN_APP_URL: https://${ADMIN_HOST}
+      THERAPIST_APP_URL: https://${THERAPIST_HOST}
       KC_HOSTNAME_STRICT: "false"
-      KC_HOSTNAME_STRICT_HTTPS: 'false'
       KC_HTTP_RELATIVE_PATH: "/auth"
-      KC_PROXY: "edge"
-      PROXY_ADDRESS_FORWARDING: 'true'
-      JAVA_OPTS: '-Dkeycloak.profile.feature.scripts=enabled
-                  -Dkeycloak.profile.feature.upload_scripts=enabled -server -Xms64m -Xmx512m
-                  -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true
-                  -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true'
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: "xforwarded"
+      JAVA_OPTS_APPEND: '-Djava.net.preferIPv4Stack=true'
       FEDERATED_DOMAINS: '@hi.org'
     volumes:
       - ../keycloak/themes:/opt/keycloak/themes
@@ -91,7 +89,7 @@ services:
       - keycloak_db
 
   keycloak_db:
-    image: mysql:8.3
+    image: mysql:8.4
     networks:
       - docker-net
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
