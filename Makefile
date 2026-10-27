@@ -430,8 +430,6 @@ patient_service_passport:
 compose-up:
 	$(MAKE) add-hosts
 	@$(DOCKER_COMPOSE) -f docker-compose.yml up -d
-	sleep 10
-	@$(DOCKER_COMPOSE) -f docker-compose.yml up -d client_web_app proxy
 	$(MAKE) host_url
 
 compose-kill:

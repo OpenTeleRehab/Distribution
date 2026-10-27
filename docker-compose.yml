@@ -44,7 +44,6 @@ services:
       - docker-net
     volumes:
       - ./config/docker/client-webapp/default.conf:/etc/nginx/conf.d/default.conf
-      #- ./config/docker/client-webapp/default_none_hi.conf:/etc/nginx/conf.d/default_none_hi.conf
     labels:
       - 'traefik.enable=true'
       - 'traefik.http.routers.client-webapp.tls=true'
@@ -53,6 +52,12 @@ services:
       - 'traefik.http.services.client-webapp.loadbalancer.server.port=80'
       - "traefik.http.middlewares.serviceheaders.headers.accesscontrolalloworiginlist=*"
       - "traefik.http.routers.client_web_app.middlewares=serviceheaders"
+    depends_on:
+      - admin_web_app
+      - therapist_web_app
+      - library_web_app
+      - krakend
+      - keycloak
 
   ############ ###
   ### Keycloak ###
