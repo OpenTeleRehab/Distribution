@@ -117,7 +117,7 @@ services:
   ### Admin ###
   #############
   admin_web_app:
-    image: node:22.0
+    image: node:26.13.1
     command:
       - npm
       - start
@@ -165,7 +165,7 @@ services:
   ### Therapist ###
   #############
   therapist_web_app:
-    image: node:22.0
+    image: node:26.13.1
     command:
       - npm
       - start
@@ -301,7 +301,7 @@ services:
   ### Open Library ###
   #############
   library_web_app:
-    image: node:22.0
+    image: node:26.13.1
     command:
       - npm
       - start
