@@ -81,8 +81,10 @@ services:
       KC_HTTP_RELATIVE_PATH: "/auth"
       KC_HTTP_ENABLED: "true"
       KC_PROXY_HEADERS: "xforwarded"
+      JAVA_OPTS_KC_HEAP: '-Xms64m -Xmx512m'
       JAVA_OPTS_APPEND: '-Djava.net.preferIPv4Stack=true'
       FEDERATED_DOMAINS: '@hi.org'
+      SERVICE_USERNAMES: ${KC_SERVICE_USERNAMES:-hi_backend}
     volumes:
       - ../keycloak/themes:/opt/keycloak/themes
     depends_on:
