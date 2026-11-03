@@ -269,7 +269,7 @@
     - '{{ stage }}-therapist-service-build'
     - '{{ stage }}-therapist-webapp-build'
     - '{{ stage }}-patient-service-build'
-    - '{{ stage }}-krakend-service-build'
+    - '{{ stage }}-krakend-build'
 
 ### RELOAD WEB SERVICES
 - name: Docker restart web servivces
