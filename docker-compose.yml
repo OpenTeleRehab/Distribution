@@ -107,14 +107,11 @@ services:
   # Krakend #
   ###########
   krakend:
-    image: docker.io/devopsfaith/krakend:2.7.2
+    build: ../krakend/
     networks:
       - docker-net
     volumes:
       - ../krakend/config/krakend:/etc/krakend
-    environment:
-      FC_ENABLE: 1
-      FC_SETTINGS: settings
 
   #############
   ### Admin ###
