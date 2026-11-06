@@ -349,7 +349,7 @@ services:
   ### Rocket Chat ###
   #############
   rocketchat:
-    image: rocketchat/rocket.chat:7.1.0
+    image: rocketchat/rocket.chat:8.9.1
     volumes:
       - rocketchat_uploads:/app/uploads
     environment:
@@ -372,7 +372,7 @@ services:
       - mongo
 
   mongo:
-    image: bitnamilegacy/mongodb:7.0.15
+    image: bitnamilegacy/mongodb:8.0.13
     volumes:
       - rocketchat_db_data:/bitnami/mongodb
     networks:

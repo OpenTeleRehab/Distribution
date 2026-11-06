@@ -220,7 +220,7 @@ services:
 
   rocketchat:
     container_name: rocketchat
-    image: rocketchat/rocket.chat:7.1.0
+    image: rocketchat/rocket.chat:8.9.1
     restart: unless-stopped
     networks:
       - hiv-docker-net
@@ -241,7 +241,7 @@ services:
 
   rocketchat_mongo:
     container_name: rocketchat_mongo
-    image: bitnamilegacy/mongodb:7.0.15
+    image: bitnamilegacy/mongodb:8.0.13
     networks:
       - hiv-docker-net
     volumes:
