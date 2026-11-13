@@ -97,7 +97,10 @@
       shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ patient_pod_name.stdout }} -n {{ k8s_namespace }} -- /usr/bin/php artisan storage:link &'
 
     - name: Patient-Service | Change permission
-      shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ patient_pod_name.stdout }} -n {{ k8s_namespace }} -- /usr/bin/chmod -R 0777 /var/www/storage/ &'
+      shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ patient_pod_name.stdout }} -n {{ k8s_namespace }} -- /usr/bin/find /var/www/storage/ ! -name "oauth-*.key" -exec /usr/bin/chmod 0777 {} + &'
+
+    - name: Patient-Service | Set OAuth key permissions required by Passport
+      shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ patient_pod_name.stdout }} -n {{ k8s_namespace }} -- sh -c "chown www-data:www-data /var/www/storage/oauth-*.key && chmod 600 /var/www/storage/oauth-private.key && chmod 660 /var/www/storage/oauth-public.key"'
 
     - name: Patient-Service | Clear caches
       shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ patient_pod_name.stdout }} -n {{ k8s_namespace }} -- /usr/bin/php artisan {{ item }} &'
@@ -116,6 +119,9 @@
 
     - name: VN-Patient-Service | Change permission
       shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ vn_patient_pod_name.stdout }} -n {{ k8s_namespace }} -- /usr/bin/chown -R www-data:www-data /var/www/storage/ &'
+
+    - name: VN-Patient-Service | Set OAuth key permissions required by Passport
+      shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ vn_patient_pod_name.stdout }} -n {{ k8s_namespace }} -- sh -c "chown www-data:www-data /var/www/storage/oauth-*.key && chmod 600 /var/www/storage/oauth-private.key && chmod 660 /var/www/storage/oauth-public.key"'
 
     - name: VN-Patient-Service | Migrate DB
       shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ vn_patient_pod_name.stdout }} -n {{ k8s_namespace }} -- /usr/bin/php artisan migrate --force &'
