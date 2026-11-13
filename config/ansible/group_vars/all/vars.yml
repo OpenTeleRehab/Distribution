@@ -138,7 +138,12 @@ twilio_api_key:                         '{{ twilio_api_key_vault }}'
 twilio_api_key_secret:                  '{{ twilio_api_key_secret_vault }}'
 twilio_auth_token:                      '{{ twilio_auth_token_vault }}'
 
-firebase_project_id:                    'opentelerehab-dev'
+firebase_project_id:                    'opentelerehab-e6c99'
+
+apns_key_id:                            '5QKRRUQVW9'
+apns_team_id:                           '9AP29HURXY'
+apns_environment:                       'production'
+apns_bundle_id:                         "org.hi.telerehabilitation{{ '' if stage == 'live' else '.' ~ stage }}"
 
 # Apache superset
 superset_admin_user: 'admin_service'
