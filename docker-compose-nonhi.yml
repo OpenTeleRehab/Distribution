@@ -17,7 +17,7 @@ services:
   ### NonHI Admin ###
   #############
   nonhi_admin_web_app:
-    image: node:14.17.6
+    image: node:26.13.1
     command:
       - npm
       - start
@@ -65,7 +65,7 @@ services:
   ### NonHI Therapist ###
   #############
   nonhi_therapist_web_app:
-    image: node:14.17.6
+    image: node:26.13.1
     command:
       - npm
       - start
