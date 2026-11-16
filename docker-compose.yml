@@ -39,7 +39,7 @@ services:
   ### Client ###
   #############
   client_web_app:
-    image: nginx:1.26.3
+    image: nginx:1.27.4
     networks:
       - docker-net
     volumes:
