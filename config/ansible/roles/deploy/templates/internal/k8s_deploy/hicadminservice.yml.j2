@@ -48,7 +48,9 @@ spec:
           - name: 'vol-{{ stage }}-{{ project_name }}'
             mountPath: /var/www/storage/app/static_page
             subPath: 'app/static_page'
-
+          - name: 'vol-{{ stage }}-{{ project_name }}'
+            mountPath: /var/www/storage/app/term_condition
+            subPath: 'app/term_condition'
       volumes:
       - name: tz-config
         hostPath:
