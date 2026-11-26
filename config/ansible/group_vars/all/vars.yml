@@ -3,7 +3,7 @@
 project_id:                             'hiv-tra-20'
 project_name:                           'tra'
 
-git_branch:                             'master'
+git_branch:                             'develop'
 
 k8s_namespace:                          'hiv'
 root_domain:                            'rehabilitation.wehost.asia'
@@ -35,11 +35,11 @@ nfs_server:                             '10.10.10.26'
 nfs_path:                               '/volume1/export/{{ stage }}/{{ project_id }}'
 
 app_context:                            'Production'
-php_bin:                                '/usr/bin/php8.3'
+php_bin:                                '/usr/bin/php8.5'
 composer_bin:                           '/usr/local/bin/composer'
 composer_flags:                         '--no-dev --prefer-dist --no-interaction'
 
-service_docker_image:                   'wehostasia/laravel:nginx-php-8.3'
+service_docker_image:                   'wehostasia/laravel:nginx-php-8.5'
 hub_registry:                           'hub.web-essentials.co'
 hub_user:                               'docker'
 hub_pass:                               '{{ hub_pass_vault }}'
@@ -127,7 +127,7 @@ smtp_mail_from_address:                 'noreply@web-essentials.co'
 map_api_key:                            '{{ map_api_key_vault }}'
 
 pusher_app_id:                          '{{ pusher_app_id_vault }}'
-pusher_app_key:                         '935f123b01733c536268'
+pusher_app_key:                         '{{ pusher_app_key_vault }}'
 pusher_app_secret:                      '{{ pusher_app_secret_vault }}'
 pusher_app_cluster:                     'ap1'
 
@@ -138,7 +138,12 @@ twilio_api_key:                         '{{ twilio_api_key_vault }}'
 twilio_api_key_secret:                  '{{ twilio_api_key_secret_vault }}'
 twilio_auth_token:                      '{{ twilio_auth_token_vault }}'
 
-firebase_project_id:                    'opentelerehab-dev'
+firebase_project_id:                    'opentelerehab-e6c99'
+
+apns_key_id:                            '5QKRRUQVW9'
+apns_team_id:                           '9AP29HURXY'
+apns_environment:                       'production'
+apns_bundle_id:                         'org.hi.telerehabilitation'
 
 # Apache superset
 superset_admin_user: 'admin_service'

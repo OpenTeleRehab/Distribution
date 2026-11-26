@@ -153,6 +153,13 @@
   delegate_to: live-gl-tra
 
 # Run artisan patient service
+- name: Set OAuth key permissions required by Passport
+  shell: 'docker-compose exec -T patient_service sh -c "chown www-data:www-data /var/www/storage/oauth-*.key && chmod 600 /var/www/storage/oauth-private.key && chmod 660 /var/www/storage/oauth-public.key"'
+  args:
+    chdir: 'projects/hiv'
+  when: patient_service_build.stat.exists
+  delegate_to: live-gl-tra
+
 - name: Run artisan migration
   shell: 'docker-compose exec patient_service /usr/bin/php artisan migrate --force'
   args:
@@ -233,6 +240,13 @@
   delegate_to: live-gl-tra
 
 ### VIETNAME
+- name: VN Patient | Set OAuth key permissions required by Passport
+  shell: 'docker-compose -f vn-patient-compose.yml exec -T vn_patient_service sh -c "chown www-data:www-data /var/www/storage/oauth-*.key && chmod 600 /var/www/storage/oauth-private.key && chmod 660 /var/www/storage/oauth-public.key"'
+  args:
+    chdir: 'projects/hiv'
+  when: patient_service_build.stat.exists
+  delegate_to: live-gl-tra
+
 - name: VN Patient | Run artisan migration
   shell: 'docker-compose -f vn-patient-compose.yml exec vn_patient_service /usr/bin/php artisan migrate --force'
   args:
@@ -269,7 +283,7 @@
     - '{{ stage }}-therapist-service-build'
     - '{{ stage }}-therapist-webapp-build'
     - '{{ stage }}-patient-service-build'
-    - '{{ stage }}-krakend-service-build'
+    - '{{ stage }}-krakend-build'
 
 ### RELOAD WEB SERVICES
 - name: Docker restart web servivces

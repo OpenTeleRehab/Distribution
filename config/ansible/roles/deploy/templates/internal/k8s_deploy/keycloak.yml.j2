@@ -32,41 +32,38 @@ spec:
               mountPath: /etc/localtime
           args:
             - start
-            - --features=persistent-user-sessions
+            - --optimized
           env:
             - name: KC_DB
               value: mysql
-            - name: KC_DB_URL_HOST
-              value: {{ my_host }}
             - name: KC_DB_URL
               value: jdbc:mysql://{{ my_host }}:3306/{{ my_keycloak_db }}
             - name: KC_DB_USERNAME
               value: {{ my_keycloak_user }}
             - name: KC_DB_PASSWORD
               value: {{ my_keycloak_pass }}
-            - name: KEYCLOAK_ADMIN
+            - name: KC_BOOTSTRAP_ADMIN_USERNAME
               value: {{ keycloak_admin_user }}
-            - name: KEYCLOAK_ADMIN_PASSWORD
+            - name: KC_BOOTSTRAP_ADMIN_PASSWORD
               value: {{ keycloak_admin_pass }}
             - name: KC_IDP_MAPPING
               value: '{{ keycloak_idp_mapping }}'
             - name: FEDERATED_DOMAINS
               value: '{{ federated_domains }}'
-            - name: KC_FEATURES
-              value: persistent-user-sessions
+            - name: SERVICE_USERNAMES
+              value: 'hi_backend,{{ therapist_keycloak_backend_username }},{{ gadmin_keycloak_backend_username }},{{ admin_keycloak_backend_username }}'
             - name: KC_HOSTNAME_STRICT
-              value: 'false'
-            - name: KC_HOSTNAME_STRICT_HTTPS
               value: 'false'
             - name: KC_HTTP_RELATIVE_PATH
               value: '/auth'
-            - name: KC_PROXY
-              value: 'edge'
-            - name: JAVA_OPTS
-              value: '-Dkeycloak.profile.feature.scripts=enabled
-                    -Dkeycloak.profile.feature.upload_scripts=enabled -server -Xms256m -Xmx512m
-                    -XX:MetaspaceSize=128M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true
-                    -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true'
+            - name: KC_HTTP_ENABLED
+              value: 'true'
+            - name: KC_PROXY_HEADERS
+              value: 'xforwarded'
+            - name: JAVA_OPTS_KC_HEAP
+              value: '-Xms256m -Xmx512m'
+            - name: JAVA_OPTS_APPEND
+              value: '-Djava.net.preferIPv4Stack=true'
       volumes:
         - name: tz-config
           hostPath:

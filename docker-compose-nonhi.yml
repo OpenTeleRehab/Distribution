@@ -3,7 +3,9 @@
 version: '3'
 
 networks:
-  hiv-docker-net:
+  docker-net:
+    name: docker-net
+    external: true
 
 volumes:
   nonhi_admin_service_db_data:
@@ -15,7 +17,7 @@ services:
   ### NonHI Admin ###
   #############
   nonhi_admin_web_app:
-    image: node:14.17.6
+    image: node:26.13.1
     command:
       - npm
       - start
@@ -24,7 +26,7 @@ services:
       - ../admin-web-app:/usr/src/app
       - ../admin-web-app/.env.example.nonhi:/usr/src/app/.env.development
     networks:
-      - hiv-docker-net
+      - docker-net
     environment:
       NODE_ENV: development
     stdin_open: true
@@ -33,21 +35,21 @@ services:
   nonhi_admin_service:
     build: ../admin-service
     networks:
-      - hiv-docker-net
+      - docker-net
     environment:
       LOCAL_USER_ID: 1001
     volumes:
       - ../admin-service:/var/www/html
       - ../admin-service/.env.example.nonhi:/var/www/html/.env
       - ./config/service/default.conf:/etc/nginx/sites-available/default
-      - ./config/service/php.ini:/etc/php/8.3/fpm/php.ini
+      - ./config/service/php.ini:/etc/php/8.5/fpm/php.ini
     depends_on:
       - nonhi_admin_service_db
 
   nonhi_admin_service_db:
     image: docker.io/mysql:8.0
     networks:
-      - hiv-docker-net
+      - docker-net
     command:
       --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     volumes:
@@ -63,7 +65,7 @@ services:
   ### NonHI Therapist ###
   #############
   nonhi_therapist_web_app:
-    image: node:14.17.6
+    image: node:26.13.1
     command:
       - npm
       - start
@@ -72,30 +74,30 @@ services:
       - ../therapist-web-app:/usr/src/app
       - ../therapist-web-app/.env.example.nonhi:/usr/src/app/.env.development
     networks:
-      - hiv-docker-net
+      - docker-net
     environment:
       NODE_ENV: development
     stdin_open: true
     tty: true
 
   nonhi_therapist_service:
-    image: wehostasia/laravel:nginx-php-8.3
+    image: wehostasia/laravel:nginx-php-8.5
     networks:
-      - hiv-docker-net
+      - docker-net
     environment:
       LOCAL_USER_ID: 1001
     volumes:
       - ../therapist-service:/var/www/html
       - ../therapist-service/.env.example.nonhi:/var/www/html/.env
       - ./config/service/default.conf:/etc/nginx/sites-available/default
-      - ./config/service/php.ini:/etc/php/8.3/fpm/php.ini
+      - ./config/service/php.ini:/etc/php/8.5/fpm/php.ini
     depends_on:
       - nonhi_therapist_service_db
 
   nonhi_therapist_service_db:
     image: docker.io/mysql:8.0
     networks:
-      - hiv-docker-net
+      - docker-net
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     volumes:
       - nonhi_therapist_service_db_data:/var/lib/mysql
@@ -110,23 +112,23 @@ services:
   ### NonHI Patient ###
   #############
   nonhi_patient_service:
-    image: wehostasia/laravel:nginx-php-8.3
+    image: wehostasia/laravel:nginx-php-8.5
     networks:
-      - hiv-docker-net
+      - docker-net
     environment:
       LOCAL_USER_ID: 1001
     volumes:
       - ../patient-service:/var/www/html
       - ../patient-service/.env.example.nonhi:/var/www/html/.env
       - ./config/service/default.conf:/etc/nginx/sites-available/default
-      - ./config/service/php.ini:/etc/php/8.3/fpm/php.ini
+      - ./config/service/php.ini:/etc/php/8.5/fpm/php.ini
     depends_on:
       - nonhi_patient_service_db
 
   nonhi_patient_service_db:
     image: docker.io/mysql:8.0
     networks:
-      - hiv-docker-net
+      - docker-net
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     volumes:
       - nonhi_patient_service_db_data:/var/lib/mysql

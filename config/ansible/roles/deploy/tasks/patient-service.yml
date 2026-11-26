@@ -25,19 +25,23 @@
     dest: '{{ workspace }}/patient-service/.env'
     mode: 0755
 
+- name: PatientService | Create the credentials folder
+  file:
+    path: '{{ workspace }}/patient-service/storage/credentials'
+    state: directory
+    mode: 0755
+
 - name: PatientService | Copy firebase-auth.json files
   template:
     src: 'internal/patient-service/firebase-auth.json.vault'
-    dest: '{{ workspace }}/patient-service/storage/app/firebase-auth.json'
+    dest: '{{ workspace }}/patient-service/storage/credentials/firebase-auth.json'
     mode: 0755
-  when: stage == 'live'
 
-- name: PatientService | Copy firebase-auth-dev.json files
+- name: PatientService | Copy the APNs auth key for iOS VoIP pushes
   template:
-    src: 'internal/patient-service/firebase-auth-dev.json.vault'
-    dest: '{{ workspace }}/patient-service/storage/app/firebase-auth.json'
+    src: 'internal/patient-service/apns-auth-key.p8.vault'
+    dest: '{{ workspace }}/patient-service/storage/credentials/apns-auth-key.p8'
     mode: 0755
-  when: stage != 'live'
 
 - name: PatientService | Run composer to install dependencies
   shell: '{{ php_bin }} {{ composer_bin }} install {{ composer_flags }}'
@@ -97,7 +101,10 @@
       shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ patient_pod_name.stdout }} -n {{ k8s_namespace }} -- /usr/bin/php artisan storage:link &'
 
     - name: Patient-Service | Change permission
-      shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ patient_pod_name.stdout }} -n {{ k8s_namespace }} -- /usr/bin/chmod -R 0777 /var/www/storage/ &'
+      shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ patient_pod_name.stdout }} -n {{ k8s_namespace }} -- /usr/bin/find /var/www/storage/ ! -name "oauth-*.key" -exec /usr/bin/chmod 0777 {} + &'
+
+    - name: Patient-Service | Set OAuth key permissions required by Passport
+      shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ patient_pod_name.stdout }} -n {{ k8s_namespace }} -- sh -c "chown www-data:www-data /var/www/storage/oauth-*.key && chmod 600 /var/www/storage/oauth-private.key && chmod 660 /var/www/storage/oauth-public.key"'
 
     - name: Patient-Service | Clear caches
       shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ patient_pod_name.stdout }} -n {{ k8s_namespace }} -- /usr/bin/php artisan {{ item }} &'
@@ -116,6 +123,9 @@
 
     - name: VN-Patient-Service | Change permission
       shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ vn_patient_pod_name.stdout }} -n {{ k8s_namespace }} -- /usr/bin/chown -R www-data:www-data /var/www/storage/ &'
+
+    - name: VN-Patient-Service | Set OAuth key permissions required by Passport
+      shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ vn_patient_pod_name.stdout }} -n {{ k8s_namespace }} -- sh -c "chown www-data:www-data /var/www/storage/oauth-*.key && chmod 600 /var/www/storage/oauth-private.key && chmod 660 /var/www/storage/oauth-public.key"'
 
     - name: VN-Patient-Service | Migrate DB
       shell: 'KUBECONFIG={{ kubeconfig }} kubectl exec {{ vn_patient_pod_name.stdout }} -n {{ k8s_namespace }} -- /usr/bin/php artisan migrate --force &'

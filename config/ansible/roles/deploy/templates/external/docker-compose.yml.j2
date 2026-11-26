@@ -182,9 +182,9 @@ services:
 
   keycloak:
     container_name: keycloak
-    image: {{ image_name }}/keycloak:latest
+    image: {{ image_name }}/keycloak:{{ keycloak_build_id }}
     restart: unless-stopped
-    command: start --features="persistent-user-sessions"
+    command: start --optimized
     networks:
       - hiv-docker-net
     volumes:
@@ -192,24 +192,20 @@ services:
       - ./config/keycloak/theme.properties:/opt/keycloak/themes/open-library/login/theme.properties
     environment:
       KC_DB: mysql
-      KC_DB_URL_HOST: {{ my_host }}
       KC_DB_URL: jdbc:mysql://{{ my_host }}:3306/{{ mysql_name_keycloak }}
       KC_DB_USERNAME: {{ mysql_user_keycloak }}
       KC_DB_PASSWORD: {{ mysql_pass_keycloak }}
-      KEYCLOAK_ADMIN: admin
-      KEYCLOAK_ADMIN_PASSWORD: "{{ keycloak_admin_pass }}"
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: "{{ keycloak_admin_pass }}"
       KC_IDP_MAPPING: "{{ keycloak_idp_mapping }}"
       FEDERATED_DOMAINS: "{{ federated_domains }}"
+      SERVICE_USERNAMES: "hi_backend,{{ therapist_keycloak_backend_username }},{{ gadmin_keycloak_backend_username }},{{ admin_keycloak_backend_username }}"
       KC_HOSTNAME_STRICT: "false"
-      KC_HOSTNAME_STRICT_HTTPS: 'false'
       KC_HTTP_RELATIVE_PATH: "/auth"
-      KC_PROXY: "edge"
-      JAVA_OPTS: '-Dkeycloak.profile.feature.scripts=enabled
-                  -Dkeycloak.profile.feature.upload_scripts=enabled -server -Xms64m -Xmx512m
-                  -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m
-                  -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0
-                  -Djava.net.preferIPv4Stack=true
-                  -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true'
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: "xforwarded"
+      JAVA_OPTS_KC_HEAP: '-Xms64m -Xmx512m'
+      JAVA_OPTS_APPEND: '-Djava.net.preferIPv4Stack=true'
 
   krakend:
     container_name: krakend
@@ -224,7 +220,7 @@ services:
 
   rocketchat:
     container_name: rocketchat
-    image: rocketchat/rocket.chat:7.1.0
+    image: rocketchat/rocket.chat:8.9.1
     restart: unless-stopped
     networks:
       - hiv-docker-net
@@ -245,7 +241,7 @@ services:
 
   rocketchat_mongo:
     container_name: rocketchat_mongo
-    image: bitnamilegacy/mongodb:7.0.15
+    image: bitnamilegacy/mongodb:8.0.13
     networks:
       - hiv-docker-net
     volumes:

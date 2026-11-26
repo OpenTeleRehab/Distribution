@@ -351,15 +351,15 @@ install-npm:
 
 install-npm-admin:
 	$(call echo_title, "Run install NPM package dependencies $(ADMIN_WEB_APP_NAME)")
-	$(DOCKER_COMPOSE) -f docker-compose.yml run --rm --no-deps $(ADMIN_WEB_APP_NAME) yarn --frozen-lockfile
+	$(DOCKER_COMPOSE) -f docker-compose.yml run --rm --no-deps $(ADMIN_WEB_APP_NAME) npx --yes yarn@1.22.22 --frozen-lockfile
 
 install-npm-therapist:
 	$(call echo_title, "Run install NPM package dependencies $(THERAPIST_WEB_APP_NAME)")
-	$(DOCKER_COMPOSE) -f docker-compose.yml run --rm --no-deps $(THERAPIST_WEB_APP_NAME) yarn --frozen-lockfile
+	$(DOCKER_COMPOSE) -f docker-compose.yml run --rm --no-deps $(THERAPIST_WEB_APP_NAME) npx --yes yarn@1.22.22 --frozen-lockfile
 
 install-npm-library:
 	$(call echo_title, "Run install NPM package dependencies $(LIBRARY_WEB_APP_NAME)")
-	$(DOCKER_COMPOSE) -f docker-compose.yml run --rm --no-deps $(LIBRARY_WEB_APP_NAME) yarn --frozen-lockfile
+	$(DOCKER_COMPOSE) -f docker-compose.yml run --rm --no-deps $(LIBRARY_WEB_APP_NAME) npx --yes yarn@1.22.22 --frozen-lockfile
 
 artisan-migrate:
 	$(call echo_title, "Run artisan migrate")
@@ -430,8 +430,6 @@ patient_service_passport:
 compose-up:
 	$(MAKE) add-hosts
 	@$(DOCKER_COMPOSE) -f docker-compose.yml up -d
-	sleep 10
-	@$(DOCKER_COMPOSE) -f docker-compose.yml up -d client_web_app proxy
 	$(MAKE) host_url
 
 compose-kill:
