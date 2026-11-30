@@ -81,7 +81,7 @@ services:
     tty: true
 
   nonhi_therapist_service:
-    image: wehostasia/laravel:nginx-php-8.5
+    image: wehostasia/laravel:nginx-php-8.6
     networks:
       - docker-net
     environment:
@@ -112,7 +112,7 @@ services:
   ### NonHI Patient ###
   #############
   nonhi_patient_service:
-    image: wehostasia/laravel:nginx-php-8.5
+    image: wehostasia/laravel:nginx-php-8.6
     networks:
       - docker-net
     environment:
