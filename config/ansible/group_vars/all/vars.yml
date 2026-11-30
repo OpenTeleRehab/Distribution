@@ -35,11 +35,11 @@ nfs_server:                             '10.10.10.26'
 nfs_path:                               '/volume1/export/{{ stage }}/{{ project_id }}'
 
 app_context:                            'Production'
-php_bin:                                '/usr/bin/php8.5'
+php_bin:                                '/usr/bin/php8.6'
 composer_bin:                           '/usr/local/bin/composer'
 composer_flags:                         '--no-dev --prefer-dist --no-interaction'
 
-service_docker_image:                   'wehostasia/laravel:nginx-php-8.5'
+service_docker_image:                   'wehostasia/laravel:nginx-php-8.6'
 hub_registry:                           'hub.web-essentials.co'
 hub_user:                               'docker'
 hub_pass:                               '{{ hub_pass_vault }}'
