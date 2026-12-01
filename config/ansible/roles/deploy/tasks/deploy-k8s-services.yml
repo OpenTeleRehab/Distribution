@@ -4,6 +4,12 @@
 - name: Deploy keycloak
   shell: 'KUBECONFIG={{ kubeconfig }} kubectl apply -f {{ workspace }}/k8s-deploy/keycloak.yml'
 
+- name: Keycloak | Wait until rollout finished
+  shell: 'KUBECONFIG={{ kubeconfig }} kubectl -n {{ k8s_namespace }} rollout status deployment/app-{{ stage }}-{{ project_name }}-keycloak --timeout=300s'
+
+- name: Keycloak | Assign kc-admin-api scope to hi_backend
+  shell: 'KUBECONFIG={{ kubeconfig }} kubectl -n {{ k8s_namespace }} exec deployment/app-{{ stage }}-{{ project_name }}-keycloak -- /opt/keycloak/bin/assign-admin-api-scope.sh'
+
 ### Deploy webclient
 - name: Deploy webclient
   shell: 'KUBECONFIG={{ kubeconfig }} kubectl apply -f {{ workspace }}/k8s-deploy/webclient.yml'
