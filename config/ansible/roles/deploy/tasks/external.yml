@@ -61,6 +61,12 @@
   pause:
     seconds: 30
 
+- name: Keycloak | Assign kc-admin-api scope to hi_backend
+  shell: 'docker-compose exec -T keycloak /opt/keycloak/bin/assign-admin-api-scope.sh'
+  args:
+    chdir: 'projects/hiv'
+  delegate_to: live-gl-tra
+
 # Run artisan admin service
 - name: Run artisan migration
   shell: 'docker-compose exec -T admin_service /usr/bin/php artisan migrate --force'
