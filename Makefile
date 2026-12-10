@@ -27,8 +27,8 @@ GIT_HOST ?= git@git.web-essentials.asia:hiv-tra-20
 SUPERSET_HOST ?= local-hi-superset.wehost.asia
 TRINO_HOST ?= local-hi-trino.wehost.asia
 
-# Detect whether "docker-compose" or "docker compose" is available
-DOCKER_COMPOSE := $(shell command -v docker-compose 2>/dev/null || (command -v docker >/dev/null && echo "docker compose") || echo "")
+# Prefer "docker compose" (v2); fall back to the legacy "docker-compose" v1, which crashes recreating containers on newer Docker engines (KeyError: 'ContainerConfig')
+DOCKER_COMPOSE := $(shell (docker compose version >/dev/null 2>&1 && echo "docker compose") || command -v docker-compose 2>/dev/null || echo "")
 
 # Ensure DOCKER_COMPOSE is set
 ifeq ($(DOCKER_COMPOSE),)
