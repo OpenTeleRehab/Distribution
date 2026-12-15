@@ -139,6 +139,10 @@ twilio_api_key_secret:                  '{{ twilio_api_key_secret_vault }}'
 twilio_auth_token:                      '{{ twilio_auth_token_vault }}'
 
 firebase_project_id:                    'opentelerehab-e6c99'
+firebase_web_api_key:                   '{{ firebase_web_api_key_vault }}'
+firebase_web_app_id:                    '{{ firebase_web_app_id_vault }}'
+firebase_messaging_sender_id:           '{{ firebase_messaging_sender_id_vault }}'
+firebase_web_vapid_key:                 '{{ firebase_web_vapid_key_vault }}'
 
 apns_key_id:                            '5QKRRUQVW9'
 apns_team_id:                           '9AP29HURXY'
