@@ -31,6 +31,18 @@
     dest: '{{ workspace }}/admin-service/.env.dusk.local'
     mode: 0755
 
+- name: AdminService | Create the credentials folder
+  file:
+    path: '{{ workspace }}/admin-service/storage/credentials'
+    state: directory
+    mode: 0755
+
+- name: AdminService | Copy firebase-auth.json
+  template:
+    src: 'internal/admin-service/firebase-auth.json.vault'
+    dest: '{{ workspace }}/admin-service/storage/credentials/firebase-auth.json'
+    mode: 0755
+
 - name: AdminService | Run composer to install dependencies
   shell: '{{ php_bin }} {{ composer_bin }} install {{ composer_flags }}'
   args:
