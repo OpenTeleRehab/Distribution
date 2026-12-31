@@ -1,8 +1,10 @@
 ---
 
-rocketchat_service: 'https://{{ stage }}-chat-rehabilitation.wehost.asia'
+rocketchat_service:     'https://{{ stage }}-chat-rehabilitation.wehost.asia'
 
-smtp_host:                              'email-smtp.us-east-1.amazonaws.com'
-smtp_port:                              '587'
-smtp_encryption:                        'tls'
-smtp_mail_from_address:                 'noreply@opentelerehab.com'
+smtp_host:              'email-smtp.us-east-1.amazonaws.com'
+smtp_port:              '587'
+smtp_encryption:        'tls'
+smtp_mail_from_address: 'noreply@opentelerehab.com'
+
+superset_service:       '{{ stage }}-hiv-superset'

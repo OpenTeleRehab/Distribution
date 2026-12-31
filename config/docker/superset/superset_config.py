@@ -1,3 +1,7 @@
+# Seconds the browser waits for a chart query before showing "Request timed out".
+# Keep GUNICORN_TIMEOUT and any proxy/ingress read timeout at or above this value.
+SUPERSET_WEBSERVER_TIMEOUT = 300
+
 FEATURE_FLAGS = {
     "ENABLE_TEMPLATE_PROCESSING": True,
     "EMBEDDED_SUPERSET": True,
